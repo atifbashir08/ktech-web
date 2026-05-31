@@ -2,29 +2,121 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
 
-// Home page hero section for KTech website
+const highlightCards = [
+  {
+    icon: '⚡',
+    title: 'Fast Delivery',
+    description: 'We ship production-ready software on time, every time.',
+  },
+  {
+    icon: '✔️',
+    title: 'Quality First',
+    description: 'Rigorous testing and clean code are non-negotiable.',
+  },
+  {
+    icon: '🚀',
+    title: 'Innovation Driven',
+    description: 'We use the latest tech to give your business an edge.',
+  },
+];
+
+const previewServices = [
+  'Web Development',
+  'AI & Machine Learning',
+  'UI/UX Design',
+];
+
+const stats = [
+  { value: '50+', label: 'Projects Delivered' },
+  { value: '5+', label: 'Years Experience' },
+  { value: '30+', label: 'Happy Clients' },
+  { value: '6', label: 'Service Areas' },
+];
+
+// Home page hero and overview sections for KTech website
 const Home: React.FC = () => {
   return (
-    <main className={styles.heroSection}>
-      <div className={styles.heroContent}>
-        <span className={styles.badge}>Pakistan's Premier Software House</span>
+    <main>
+      <section className={styles.heroSection}>
+        <div className={styles.heroContent}>
+          <span className={styles.badge}>Pakistan's Premier Software House</span>
 
-        <h1 className={styles.title}>We Build Software That Scales</h1>
+          <h1 className={styles.title}>We Build Software That Scales</h1>
 
-        <p className={styles.subtitle}>
-          KTech is a full-service software house delivering web, mobile, AI, and cloud
-          solutions for ambitious businesses.
-        </p>
+          <p className={styles.subtitle}>
+            KTech is a full-service software house delivering web, mobile, AI, and cloud
+            solutions for ambitious businesses.
+          </p>
 
-        <div className={styles.buttonGroup}>
-          <Link className={styles.primaryButton} to="/portfolio">
-            View Our Work
-          </Link>
-          <Link className={styles.secondaryButton} to="/contact">
-            Get In Touch
+          <div className={styles.buttonGroup}>
+            <Link className={styles.primaryButton} to="/portfolio">
+              View Our Work
+            </Link>
+            <Link className={styles.secondaryButton} to="/contact">
+              Get In Touch
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.whatWeDo}>
+        <div className={styles.sectionHeader}>
+          <p className={styles.sectionLabel}>What We Do</p>
+          <h2 className={styles.sectionTitle}>Helping teams move faster and stay ahead.</h2>
+        </div>
+
+        <div className={styles.cardsGrid}>
+          {highlightCards.map((card) => (
+            <article key={card.title} className={styles.highlightCard}>
+              <div className={styles.cardIcon}>{card.icon}</div>
+              <h3>{card.title}</h3>
+              <p>{card.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.servicesPreview}>
+        <div className={styles.sectionHeader}>
+          <p className={styles.sectionLabel}>Our Services</p>
+          <h2 className={styles.sectionTitle}>Everything You Need, Under One Roof</h2>
+        </div>
+
+        <div className={styles.serviceCards}>
+          {previewServices.map((service) => (
+            <article key={service} className={styles.serviceCard}>
+              <span className={styles.serviceIcon}>✓</span>
+              <h3>{service}</h3>
+              <p>Expert support for end-to-end delivery and product growth.</p>
+            </article>
+          ))}
+        </div>
+
+        <Link className={styles.secondaryButton} to="/services">
+          See All Services
+        </Link>
+      </section>
+
+      <section className={styles.statsBar}>
+        {stats.map((item) => (
+          <div key={item.label} className={styles.statItem}>
+            <span className={styles.statValue}>{item.value}</span>
+            <span className={styles.statLabel}>{item.label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className={styles.ctaBanner}>
+        <div className={styles.ctaContent}>
+          <div>
+            <p className={styles.ctaLabel}>Ready to Build Something Great?</p>
+            <p className={styles.ctaText}>Let's talk about your project. No commitment needed.</p>
+          </div>
+          <Link className={styles.primaryButton} to="/contact">
+            Start a Conversation
           </Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 };
