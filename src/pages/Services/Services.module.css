@@ -1,0 +1,79 @@
+/* Services.module.css — styles for Services page (mobile-first) */
+
+.container {
+  padding: 2rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  color: var(--color-text);
+}
+
+/* Hero */
+.hero {
+  padding: 2.5rem 0 1.25rem;
+}
+
+.heroInner {
+  max-width: 820px;
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  font-size: var(--font-size-md);
+  margin: 0;
+}
+
+/* Grid */
+.gridSection {
+  margin-top: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+}
+
+.ctaWrap {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.ctaText {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.ctaButton {
+  display: inline-block;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ctaButton:hover {
+  filter: brightness(0.95);
+}
+
+@media (min-width: 820px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ctaWrap {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

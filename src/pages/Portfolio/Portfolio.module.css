@@ -1,0 +1,83 @@
+/* Portfolio.module.css — styles for Portfolio page, mobile-first */
+
+.container {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--color-text);
+}
+
+/* Hero */
+.hero {
+  padding: 2.5rem 0 1rem;
+}
+
+.heroInner {
+  max-width: 900px;
+}
+
+.title {
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  font-size: var(--font-size-md);
+  margin: 0;
+}
+
+/* Filters */
+.filters {
+  margin-top: 1rem;
+}
+
+.filterGroup {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filterButton {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.filterButton:hover {
+  border-color: rgba(14,165,233,0.14);
+}
+
+.active {
+  background: rgba(14,165,233,0.08);
+  border-color: rgba(14,165,233,0.18);
+  color: var(--color-accent);
+}
+
+/* Grid */
+.gridSection {
+  margin-top: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 680px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
