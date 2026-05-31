@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
 
@@ -35,13 +35,19 @@ const stats = [
 
 // Home page hero and overview sections for KTech website
 const Home: React.FC = () => {
+  useEffect(() => {
+    document.title = "KTech | Pakistan's Premier Software House";
+  }, []);
+
   return (
     <main>
       <section className={styles.heroSection}>
         <div className={styles.heroContent}>
           <span className={styles.badge}>Pakistan's Premier Software House</span>
 
-          <h1 className={styles.title}>We Build Software That Scales</h1>
+          <h1 className={styles.title}>
+            We Build Software That <span className={styles.titleAccent}>Scales</span>
+          </h1>
 
           <p className={styles.subtitle}>
             KTech is a full-service software house delivering web, mobile, AI, and cloud
@@ -92,7 +98,7 @@ const Home: React.FC = () => {
           ))}
         </div>
 
-        <Link className={styles.secondaryButton} to="/services">
+        <Link className={styles.seeAllBtn} to="/services">
           See All Services
         </Link>
       </section>
@@ -107,14 +113,16 @@ const Home: React.FC = () => {
       </section>
 
       <section className={styles.ctaBanner}>
-        <div className={styles.ctaContent}>
-          <div>
-            <p className={styles.ctaLabel}>Ready to Build Something Great?</p>
-            <p className={styles.ctaText}>Let's talk about your project. No commitment needed.</p>
+        <div className={styles.ctaBannerInner}>
+          <div className={styles.ctaContent}>
+            <div>
+              <p className={styles.ctaLabel}>Ready to Build Something Great?</p>
+              <p className={styles.ctaText}>Let's talk about your project. No commitment needed.</p>
+            </div>
+            <Link className={styles.ctaButton} to="/contact">
+              Start a Conversation
+            </Link>
           </div>
-          <Link className={styles.primaryButton} to="/contact">
-            Start a Conversation
-          </Link>
         </div>
       </section>
     </main>

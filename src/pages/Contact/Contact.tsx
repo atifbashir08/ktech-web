@@ -1,4 +1,4 @@
-import React, { useState, FormEvent } from 'react';
+import React, { useEffect, useState, FormEvent } from 'react';
 import styles from './Contact.module.css';
 
 type ServiceOption =
@@ -34,6 +34,10 @@ const initialState: FormState = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Contact: React.FC = () => {
+  useEffect(() => {
+    document.title = 'KTech | Contact Us';
+  }, []);
+
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitting, setSubmitting] = useState(false);

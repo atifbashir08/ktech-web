@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ServiceCard from '../../components/ServiceCard/ServiceCard';
 import styles from './Services.module.css';
@@ -44,6 +44,10 @@ const SERVICES = [
 ];
 
 const Services: React.FC = () => {
+  useEffect(() => {
+    document.title = 'KTech | Our Services';
+  }, []);
+
   return (
     <main className={styles.container}>
       {/* Page Hero */}

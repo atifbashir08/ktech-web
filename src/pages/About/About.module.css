@@ -45,8 +45,8 @@
 }
 
 .visualBox {
-  background: linear-gradient(180deg, rgba(56,189,248,0.06), rgba(14,165,233,0.04));
-  border: 1px solid rgba(56,189,248,0.08);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
   padding: 1.5rem;
   border-radius: 12px;
   display: flex;

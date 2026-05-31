@@ -1,8 +1,9 @@
 .footer {
   width: 100%;
   padding: 3rem 1.5rem 1.5rem;
-  background: rgba(15, 23, 42, 0.98);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--footer-bg);
+  border-top: 1px solid var(--footer-border);
+  transition: background-color 250ms ease, border-color 250ms ease;
 }
 
 .container {
@@ -85,7 +86,7 @@
 .bottomBar {
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--footer-border);
   display: flex;
   justify-content: center;
 }
@@ -126,5 +127,35 @@
 
   .tagline {
     max-width: 100%;
+  }
+
+  .brandColumn {
+    align-items: center;
+    text-align: center;
+  }
+
+  .tagline {
+    text-align: center;
+  }
+
+  .column {
+    align-items: center;
+    text-align: center;
+  }
+
+  .columnTitle {
+    text-align: center;
+  }
+
+  .list {
+    text-align: center;
+  }
+
+  .contactDetails {
+    text-align: center;
+  }
+
+  .bottomBar {
+    text-align: center;
   }
 }

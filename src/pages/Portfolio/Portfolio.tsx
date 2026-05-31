@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import ProjectCard from '../../components/ProjectCard/ProjectCard';
 import styles from './Portfolio.module.css';
 
@@ -81,6 +81,10 @@ const CATEGORIES: Category[] = [
 ];
 
 const Portfolio: React.FC = () => {
+  useEffect(() => {
+    document.title = 'KTech | Our Work';
+  }, []);
+
   const [active, setActive] = useState<Category>('All');
 
   const filtered = useMemo(() => {

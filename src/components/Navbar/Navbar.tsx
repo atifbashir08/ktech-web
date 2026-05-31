@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import styles from './Navbar.module.css';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -26,7 +26,7 @@ const Navbar: React.FC = () => {
   return (
     <header className={styles.navbar}>
       <div className={styles.brandWrapper}>
-        <span className={styles.logo}>KTech</span>
+        <Link to="/" className={styles.logo}>KTech</Link>
       </div>
 
       <nav className={styles.navigation}>
