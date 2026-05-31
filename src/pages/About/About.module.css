@@ -160,7 +160,17 @@
 }
 
 /* Responsive layouts */
-@media (min-width: 820px) {
+@media (min-width: 680px) and (max-width: 1023px) {
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
   .story {
     grid-template-columns: 1fr 360px;
   }

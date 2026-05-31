@@ -155,9 +155,36 @@
 }
 
 /* Responsive layout */
-@media (min-width: 820px) {
+@media (min-width: 680px) and (max-width: 1023px) {
   .columns {
     grid-template-columns: 1fr 320px;
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .columns {
+    grid-template-columns: 1fr 360px;
     gap: 1.5rem;
+  }
+
+  .submit {
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .submit {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .infoCard {
+    padding: 0.6rem;
   }
 }

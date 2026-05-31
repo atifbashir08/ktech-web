@@ -76,3 +76,35 @@
 .caseButton:hover {
   background: rgba(14,165,233,0.06);
 }
+
+/* Responsive tweaks */
+@media (max-width: 767px) {
+  .card {
+    padding: 0.85rem;
+  }
+
+  .title {
+    font-size: 0.98rem;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+
+  .caseButton {
+    padding: 0.6rem 0.8rem;
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card {
+    padding: 0.95rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: 1rem;
+  }
+}

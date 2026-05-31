@@ -96,13 +96,18 @@
   font-size: var(--font-size-xs);
 }
 
-@media (max-width: 900px) {
+/* Responsive adjustments */
+@media (max-width: 1023px) {
   .container {
     grid-template-columns: 1fr;
   }
 
   .linkColumns {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .logo {
+    font-size: var(--font-size-xl);
   }
 }
 
@@ -113,5 +118,13 @@
 
   .linkColumns {
     grid-template-columns: 1fr;
+  }
+
+  .logo {
+    font-size: var(--font-size-lg);
+  }
+
+  .tagline {
+    max-width: 100%;
   }
 }

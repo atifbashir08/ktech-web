@@ -66,9 +66,16 @@
   filter: brightness(0.95);
 }
 
-@media (min-width: 820px) {
+/* Responsive: 3 → 2 → 1 columns */
+@media (min-width: 680px) and (max-width: 1023px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .ctaWrap {
