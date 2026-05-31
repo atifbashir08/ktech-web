@@ -15,21 +15,30 @@ The tech stack is: React, TypeScript, React Router, CSS Modules (or Tailwind CSS
 
 ## Site Structure
 The website has 5 main pages:
-1. Home — Hero, intro, highlights, CTA
+1. Home — Hero section, "What We Do" highlights, Services preview, CTA banner
 2. About Us — Company story, values, team
 3. Services — 6 service cards (Web Dev, Mobile Apps, AI & ML, Cloud & DevOps, Enterprise Software, UI/UX Design)
-4. Portfolio — Case study cards / project grid
+4. Portfolio — 6 project case study cards with category filter
 5. Contact — Simple contact form (no backend needed, just UI)
 
-## Coding Rules (ALWAYS follow these)
+## The 6 Services (use exactly these)
+1. Web Development
+2. Mobile Apps
+3. AI & Machine Learning
+4. Cloud & DevOps
+5. Enterprise Software
+6. UI/UX Design
+
+## Coding Rules — Always Follow These
 - Use functional React components only (no class components)
-- Use TypeScript for all files (.tsx / .ts)
-- Keep each component in its own file inside /src/components/
-- Each page goes in /src/pages/
-- Use CSS Modules for styling (filename.module.css)
-- Use React Router v6 for navigation
-- All components must be responsive (mobile-first)
-- Never put placeholder "lorem ipsum" text — write realistic, professional copy
+- All files use TypeScript (.tsx for components, .ts for utilities)
+- Each component gets its own folder: src/components ComponentName/
+- Each page gets its own folder: src/pages/PageName/
+- Use CSS Modules for all styling (ComponentName.module.css)
+- Use React Router v6 for all navigation
+- All components must be mobile-responsive (mobile-first)
+- Never use lorem ipsum — write realistic professional placeholder copy
+- Always write complete files, never partial snippets
 - Always add meaningful comments to code
 
 ## File Structure
@@ -55,8 +64,9 @@ index.tsx       ← Entry point
 - [ ] Dark mode toggle
 - [ ] Responsive testing
 
-## Important Notes for Claude
-- I am a complete beginner. Explain briefly why you're doing something when it's a new concept.
-- Always write the complete file, not partial code.
-- If you need to install a new package, tell me the exact npm command to run.
-- When creating a new component, also tell me where to import it.
+## Important Notes
+- I am a complete beginner. When introducing a new concept, give a one-line explanation.
+- Always give me complete files I can copy-paste — never partial code.
+- If I need to install a package, give me the exact npm command.
+- Tell me the exact file path where I should paste the code.
+- After giving code, tell me what to do next (e.g., "now import this in App.tsx").
