@@ -1,49 +1,80 @@
 .card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-1);
   padding: 1rem;
-  border-radius: 12px;
-  transition: transform 180ms ease, box-shadow 180ms ease;
-  color: var(--color-text);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur-normal) var(--ease-out),
+              border-color var(--dur-normal) var(--ease-out),
+              box-shadow var(--dur-normal) var(--ease-out),
+              background var(--dur-normal) var(--ease-out);
+  color: var(--text-1);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+  transition: left 0.5s ease;
 }
 
 .card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 40px rgba(14,165,233,0.08), 0 6px 18px rgba(8,15,35,0.12);
-  border-color: rgba(14,165,233,0.12);
+  border-color: var(--border-brand);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card:hover::before {
+  left: 150%;
 }
 
 .header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-strong));
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(59,130,246,0.10);
+  border: 1px solid rgba(59,130,246,0.15);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #fff;
   font-weight: 700;
   font-family: var(--font-mono);
-  box-shadow: 0 6px 20px rgba(14,165,233,0.08);
+  transition: background var(--dur-normal) var(--ease-out);
+}
+
+.card:hover .icon {
+  background: rgba(59,130,246,0.20);
 }
 
 .title {
   margin: 0;
-  font-size: 1rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.3px;
 }
 
 .description {
   margin: 0.5rem 0;
-  color: var(--color-muted);
-  font-size: 0.95rem;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .features {
@@ -56,7 +87,7 @@
 
 .featureItem {
   font-size: 0.92rem;
-  color: var(--color-muted);
+  color: var(--text-2);
 }
 
 /* ServiceCard responsive tweaks */
