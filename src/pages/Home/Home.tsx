@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
 
@@ -35,26 +35,53 @@ const stats = [
 
 // Home page hero and overview sections for KTech website
 const Home: React.FC = () => {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const glowRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     document.title = "KTech | Pakistan's Premier Software House";
   }, []);
 
+  useEffect(() => {
+    const hero = heroRef.current;
+    const glow = glowRef.current;
+
+    if (!hero || !glow) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = hero.getBoundingClientRect();
+      const left = e.clientX - rect.left;
+      const top = e.clientY - rect.top;
+      glow.style.left = `${left}px`;
+      glow.style.top = `${top}px`;
+    };
+
+    hero.addEventListener('mousemove', handleMouseMove);
+
+    return () => {
+      hero.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
+
   return (
     <main>
-      <section className={styles.heroSection}>
+      <section className={styles.heroSection} ref={heroRef}>
+        <div className={styles.heroGlow} ref={glowRef} />
         <div className={styles.heroContent}>
-          <span className={styles.badge}>Pakistan's Premier Software House</span>
+          <span className={`${styles.badge} ${styles.fadeUp} ${styles.delay1}`}>
+            Pakistan's Premier Software House
+          </span>
 
-          <h1 className={styles.title}>
+          <h1 className={`${styles.title} ${styles.fadeUp} ${styles.delay2}`}>
             We Build Software That <span className={styles.titleAccent}>Scales</span>
           </h1>
 
-          <p className={styles.subtitle}>
+          <p className={`${styles.subtitle} ${styles.fadeUp} ${styles.delay3}`}>
             KTech is a full-service software house delivering web, mobile, AI, and cloud
             solutions for ambitious businesses.
           </p>
 
-          <div className={styles.buttonGroup}>
+          <div className={`${styles.buttonGroup} ${styles.fadeUp} ${styles.delay4}`}>
             <Link className={styles.primaryButton} to="/portfolio">
               View Our Work
             </Link>
