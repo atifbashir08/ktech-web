@@ -1,16 +1,19 @@
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 1000;
+  left: 0;
+  right: 0;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
   padding: 0.75rem 1.5rem;
-  background: var(--navbar-bg);
-  border-bottom: 1px solid var(--navbar-border);
-  backdrop-filter: blur(16px);
-  transition: background-color 250ms ease, border-color 250ms ease;
+  background: rgba(8, 12, 20, 0.80);
+  border-bottom: 1px solid var(--border-1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background var(--dur-normal) var(--ease-out);
 }
 
 .brandWrapper {
@@ -19,13 +22,17 @@
 }
 
 .logo {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xl);
-  font-weight: 700;
-  color: var(--color-accent);
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.5px;
   cursor: pointer;
   transition: opacity 180ms ease;
+}
+
+.logo span {
+  color: var(--brand);
 }
 
 .logo:hover {
@@ -46,21 +53,39 @@
 }
 
 .navLink {
-  color: var(--color-text);
-  font-size: var(--font-size-sm);
+  color: var(--text-2);
+  font-size: 14px;
   font-weight: 500;
-  transition: color 180ms ease, transform 180ms ease;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .navLink:hover {
-  color: var(--color-accent);
-  transform: translateY(-1px);
+  color: var(--text-1);
 }
 
 .activeLink {
-  color: var(--color-accent);
-  border-bottom: 2px solid var(--color-accent);
+  color: var(--text-1);
+  border-bottom: 2px solid var(--brand);
   padding-bottom: 0.125rem;
+}
+
+.navCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--dur-fast), transform var(--dur-normal) var(--ease-out), box-shadow var(--dur-normal) var(--ease-out);
+}
+
+.navCta:hover {
+  background: #2563EB;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.27);
 }
 
 .actions {
