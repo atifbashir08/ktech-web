@@ -29,11 +29,30 @@ const About: React.FC = () => {
     document.title = 'KTech | About Us';
   }, []);
 
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>('[class*="reveal"]');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className={styles.container}>
       {/* Page Hero */}
       <section className={styles.hero}>
-        <div className={styles.heroInner}>
+        <div className={`${styles.heroInner} reveal`}>
           <h1 className={styles.title}>Who We Are</h1>
           <p className={styles.subtitle}>
             A team of engineers, designers, and strategists building software that matters.
@@ -43,7 +62,7 @@ const About: React.FC = () => {
 
       {/* Our Story */}
       <section className={styles.story}>
-        <div className={styles.storyText}>
+        <div className={`${styles.storyText} reveal`}>
           <h2 className={styles.sectionTitle}>Our Story</h2>
           <p>
             KTech was founded to help businesses in Pakistan and across the region transform
@@ -71,9 +90,9 @@ const About: React.FC = () => {
 
       {/* Our Values */}
       <section className={styles.values}>
-        <h2 className={styles.sectionTitle}>Our Values</h2>
-        <div className={styles.valuesGrid}>
-          <article className={styles.valueCard}>
+        <h2 className={`${styles.sectionTitle} reveal`}>Our Values</h2>
+        <div className={`${styles.valuesGrid} reveal`}>
+          <article className={`${styles.valueCard} reveal`}>
             <div className={styles.valueIcon}>💡</div>
             <h3 className={styles.valueTitle}>Innovation</h3>
             <p className={styles.valueText}>
@@ -82,7 +101,7 @@ const About: React.FC = () => {
             </p>
           </article>
 
-          <article className={styles.valueCard}>
+          <article className={`${styles.valueCard} reveal revealDelay1`}>
             <div className={styles.valueIcon}>✅</div>
             <h3 className={styles.valueTitle}>Quality</h3>
             <p className={styles.valueText}>
@@ -90,7 +109,7 @@ const About: React.FC = () => {
             </p>
           </article>
 
-          <article className={styles.valueCard}>
+          <article className={`${styles.valueCard} reveal revealDelay2`}>
             <div className={styles.valueIcon}>🤝</div>
             <h3 className={styles.valueTitle}>Partnership</h3>
             <p className={styles.valueText}>
@@ -98,7 +117,7 @@ const About: React.FC = () => {
             </p>
           </article>
 
-          <article className={styles.valueCard}>
+          <article className={`${styles.valueCard} reveal revealDelay3`}>
             <div className={styles.valueIcon}>🔍</div>
             <h3 className={styles.valueTitle}>Transparency</h3>
             <p className={styles.valueText}>
@@ -110,10 +129,15 @@ const About: React.FC = () => {
 
       {/* Our Team */}
       <section className={styles.team}>
-        <h2 className={styles.sectionTitle}>Our Team</h2>
-        <div className={styles.teamGrid}>
-          {TEAM.map((m) => (
-            <article key={m.name} className={styles.teamCard}>
+        <h2 className={`${styles.sectionTitle} reveal`}>Our Team</h2>
+        <div className={`${styles.teamGrid} reveal`}>
+          {TEAM.map((m, index) => (
+            <article
+              key={m.name}
+              className={`${styles.teamCard} reveal ${
+                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : ''
+              }`}
+            >
               <div className={styles.avatar} aria-hidden>
                 {m.initials}
               </div>

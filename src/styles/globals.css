@@ -175,3 +175,20 @@ samp {
     transition-duration: 0.01ms !important;
   }
 }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.revealDelay1 { transition-delay: 0.10s; }
+.revealDelay2 { transition-delay: 0.20s; }
+.revealDelay3 { transition-delay: 0.30s; }

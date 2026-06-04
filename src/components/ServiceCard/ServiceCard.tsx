@@ -7,12 +7,13 @@ interface ServiceCardProps {
   title: string;
   description: string;
   features: string[];
+  className?: string;
 }
 
 // ServiceCard — reusable card showing a service summary
-const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, features }) => {
+const ServiceCard: React.FC<ServiceCardProps> = ({ icon, title, description, features, className }) => {
   return (
-    <article className={styles.card}>
+    <article className={`${styles.card} ${className ?? ''}`.trim()}>
       <div className={styles.header}>
         <div className={styles.icon} aria-hidden>
           {icon}

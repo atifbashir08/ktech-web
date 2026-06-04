@@ -48,11 +48,30 @@ const Services: React.FC = () => {
     document.title = 'KTech | Our Services';
   }, []);
 
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>('[class*="reveal"]');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className={styles.container}>
       {/* Page Hero */}
       <section className={styles.hero}>
-        <div className={styles.heroInner}>
+        <div className={`${styles.heroInner} reveal`}>
           <h1 className={styles.title}>What We Do</h1>
           <p className={styles.subtitle}>End-to-end software solutions tailored to your goals.</p>
         </div>
@@ -60,19 +79,22 @@ const Services: React.FC = () => {
 
       {/* Services Grid */}
       <section className={styles.gridSection}>
-        <div className={styles.grid}>
-          {SERVICES.map((s) => (
+        <div className={`${styles.grid} reveal`}>
+          {SERVICES.map((s, index) => (
             <ServiceCard
               key={s.title}
               icon={s.icon}
               title={s.title}
               description={s.description}
               features={s.features}
+              className={`reveal ${
+                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : index === 3 ? 'revealDelay3' : ''
+              }`}
             />
           ))}
         </div>
 
-        <div className={styles.ctaWrap}>
+        <div className={`${styles.ctaWrap} reveal`}>
           <p className={styles.ctaText}>Have a project in mind? Let's discuss it.</p>
           <Link to="/contact" className={styles.ctaButton}>
             Start a Conversation

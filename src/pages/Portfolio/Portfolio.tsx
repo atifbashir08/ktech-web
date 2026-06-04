@@ -85,6 +85,25 @@ const Portfolio: React.FC = () => {
     document.title = 'KTech | Our Work';
   }, []);
 
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>('[class*="reveal"]');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, []);
+
   const [active, setActive] = useState<Category>('All');
 
   const filtered = useMemo(() => {
@@ -96,7 +115,7 @@ const Portfolio: React.FC = () => {
     <main className={styles.container}>
       {/* Hero */}
       <section className={styles.hero}>
-        <div className={styles.heroInner}>
+        <div className={`${styles.heroInner} reveal`}>
           <h1 className={styles.title}>Our Work</h1>
           <p className={styles.subtitle}>A selection of projects we're proud of.</p>
         </div>
@@ -120,8 +139,8 @@ const Portfolio: React.FC = () => {
 
       {/* Grid */}
       <section className={styles.gridSection}>
-        <div className={styles.grid}>
-          {filtered.map((p) => (
+        <div className={`${styles.grid} reveal`}>
+          {filtered.map((p, index) => (
             <ProjectCard
               key={p.title}
               title={p.title}
@@ -129,6 +148,9 @@ const Portfolio: React.FC = () => {
               category={p.category}
               description={p.description}
               color={p.color}
+              className={`reveal ${
+                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : index === 3 ? 'revealDelay3' : ''
+              }`}
             />
           ))}
         </div>

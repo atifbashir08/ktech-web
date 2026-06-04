@@ -38,6 +38,25 @@ const Contact: React.FC = () => {
     document.title = 'KTech | Contact Us';
   }, []);
 
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>('[class*="reveal"]');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, []);
+
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -83,7 +102,7 @@ const Contact: React.FC = () => {
     <main className={styles.container}>
       {/* Page Hero */}
       <section className={styles.hero}>
-        <div className={styles.heroInner}>
+        <div className={`${styles.heroInner} reveal`}>
           <h1 className={styles.title}>Let's Work Together</h1>
           <p className={styles.subtitle}>
             Tell us about your project and we'll get back to you within 24 hours.

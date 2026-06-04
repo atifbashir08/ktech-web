@@ -63,6 +63,25 @@ const Home: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>('[class*="reveal"]');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main>
       <section className={styles.heroSection} ref={heroRef}>
@@ -93,14 +112,19 @@ const Home: React.FC = () => {
       </section>
 
       <section className={styles.whatWeDo}>
-        <div className={styles.sectionHeader}>
+        <div className={`${styles.sectionHeader} reveal`}>
           <p className={styles.sectionLabel}>What We Do</p>
           <h2 className={styles.sectionTitle}>Helping teams move faster and stay ahead.</h2>
         </div>
 
-        <div className={styles.cardsGrid}>
-          {highlightCards.map((card) => (
-            <article key={card.title} className={styles.highlightCard}>
+        <div className={`${styles.cardsGrid} reveal`}>
+          {highlightCards.map((card, index) => (
+            <article
+              key={card.title}
+              className={`${styles.highlightCard} reveal ${
+                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : ''
+              }`}
+            >
               <div className={styles.cardIcon}>{card.icon}</div>
               <h3>{card.title}</h3>
               <p>{card.description}</p>
@@ -110,14 +134,19 @@ const Home: React.FC = () => {
       </section>
 
       <section className={styles.servicesPreview}>
-        <div className={styles.sectionHeader}>
+        <div className={`${styles.sectionHeader} reveal`}>
           <p className={styles.sectionLabel}>Our Services</p>
           <h2 className={styles.sectionTitle}>Everything You Need, Under One Roof</h2>
         </div>
 
-        <div className={styles.serviceCards}>
-          {previewServices.map((service) => (
-            <article key={service} className={styles.serviceCard}>
+        <div className={`${styles.serviceCards} reveal`}>
+          {previewServices.map((service, index) => (
+            <article
+              key={service}
+              className={`${styles.serviceCard} reveal ${
+                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : ''
+              }`}
+            >
               <span className={styles.serviceIcon}>✓</span>
               <h3>{service}</h3>
               <p>Expert support for end-to-end delivery and product growth.</p>
@@ -139,7 +168,7 @@ const Home: React.FC = () => {
         ))}
       </section>
 
-      <section className={styles.ctaBanner}>
+      <section className={`${styles.ctaBanner} reveal`}>
         <div className={styles.ctaBannerInner}>
           <div className={styles.ctaContent}>
             <div>
