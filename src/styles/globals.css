@@ -192,3 +192,9 @@ samp {
 .revealDelay1 { transition-delay: 0.10s; }
 .revealDelay2 { transition-delay: 0.20s; }
 .revealDelay3 { transition-delay: 0.30s; }
+
+/* Button active state to ensure consistent press feedback */
+button:active {
+  transform: translateY(0);
+  transition-duration: var(--dur-fast);
+}
