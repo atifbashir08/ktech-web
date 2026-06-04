@@ -6,6 +6,14 @@
   transition: background-color 250ms ease, border-color 250ms ease;
 }
 
+.footer {
+  width: 100%;
+  padding: 3rem 1.5rem 1.5rem;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-1);
+  transition: background-color 250ms ease, border-color 250ms ease;
+}
+
 .container {
   display: grid;
   grid-template-columns: minmax(180px, 280px) 1fr;
@@ -22,17 +30,22 @@
 }
 
 .logo {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--font-size-2xl);
-  font-weight: 700;
-  color: var(--color-accent);
+  font-weight: 800;
+  color: var(--text-1);
+  background: linear-gradient(90deg, var(--text-1) 0 48%, var(--brand) 48% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .tagline {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--text-2);
   max-width: 22rem;
   line-height: 1.8;
+  font-family: var(--font-body);
 }
 
 .linkColumns {
@@ -49,9 +62,11 @@
 
 .columnTitle {
   margin: 0;
-  color: var(--color-text);
-  font-size: var(--font-size-md);
+  font-size: 12px;
   font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
 }
 
 .list {
@@ -64,37 +79,38 @@
 
 .link,
 .textItem {
-  color: var(--color-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.8;
-  transition: color 180ms ease;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
 .link:hover {
-  color: var(--color-accent);
+  color: var(--text-1);
 }
 
 .contactDetails {
   margin: 0;
   display: grid;
   gap: 0.5rem;
-  font-size: var(--font-size-sm);
-  color: var(--color-muted);
+  font-size: 13px;
+  color: var(--text-2);
   line-height: 1.8;
 }
 
 .bottomBar {
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--footer-border);
+  border-top: 1px solid var(--border-1);
   display: flex;
   justify-content: center;
 }
 
 .bottomBar p {
   margin: 0;
-  color: var(--color-muted);
-  font-size: var(--font-size-xs);
+  color: var(--text-3);
+  font-size: 12px;
 }
 
 /* Responsive adjustments */
