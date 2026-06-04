@@ -4,7 +4,50 @@
   padding: 2rem 1rem;
   max-width: 1100px;
   margin: 0 auto;
-  color: var(--color-text);
+  color: var(--text-2);
+}
+
+.container section:nth-of-type(odd) {
+  background: var(--bg-base);
+}
+
+.container section:nth-of-type(even) {
+  background: var(--bg-surface);
+}
+
+.container section {
+  padding: 2rem 0;
+}
+
+h1,
+h2,
+.title,
+.sectionTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--text-1);
+}
+
+.sectionLabel,
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+p,
+.storyText p,
+.valueText,
+.memberBio,
+.ctaText,
+.quote {
+  font-family: var(--font-body);
+  color: var(--text-2);
+  line-height: 1.7;
 }
 
 /* Hero */
@@ -17,14 +60,12 @@
 }
 
 .title {
-  font-family: var(--font-mono);
   font-size: 2rem;
   margin: 0 0 0.5rem;
-  color: var(--color-text);
 }
 
 .subtitle {
-  color: var(--color-muted);
+  color: var(--text-2);
   font-size: var(--font-size-md);
   margin: 0;
 }
@@ -40,13 +81,11 @@
 
 .storyText p {
   margin-top: 0.75rem;
-  color: var(--color-text);
-  line-height: 1.6;
 }
 
 .visualBox {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-1);
   padding: 1.5rem;
   border-radius: 12px;
   display: flex;
@@ -57,7 +96,6 @@
 
 .quote {
   font-style: italic;
-  color: var(--color-accent);
   text-align: center;
 }
 
@@ -67,10 +105,8 @@
 }
 
 .sectionTitle {
-  font-family: var(--font-mono);
   font-size: 1.125rem;
   margin-bottom: 0.75rem;
-  color: var(--color-text);
 }
 
 .valuesGrid {
@@ -80,13 +116,20 @@
 }
 
 .valueCard {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-1);
   padding: 1rem;
   border-radius: 10px;
   display: flex;
   gap: 0.75rem;
   align-items: center;
+  transition: all var(--dur-normal) var(--ease-out);
+}
+
+.valueCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-brand);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .valueIcon {
@@ -96,12 +139,11 @@
 .valueTitle {
   margin: 0;
   font-size: 1rem;
+  color: var(--text-1);
 }
 
 .valueText {
   margin: 0.25rem 0 0 0;
-  color: var(--color-muted);
-  font-size: 0.95rem;
 }
 
 /* Team */
@@ -120,16 +162,23 @@
   gap: 0.75rem;
   align-items: center;
   padding: 0.75rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-1);
   border-radius: 10px;
+  transition: all var(--dur-normal) var(--ease-out);
+}
+
+.teamCard:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-brand);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .avatar {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-strong));
+  background: linear-gradient(135deg, var(--brand), var(--brand-glow));
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -146,16 +195,16 @@
 .memberName {
   margin: 0;
   font-size: 1rem;
+  color: var(--text-1);
 }
 
 .memberTitle {
   font-size: 0.85rem;
-  color: var(--color-muted);
+  color: var(--text-2);
 }
 
 .memberBio {
   margin-top: 0.35rem;
-  color: var(--color-muted);
   font-size: 0.9rem;
 }
 
