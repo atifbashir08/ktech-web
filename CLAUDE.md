@@ -22,7 +22,6 @@ Static React website, no backend.
 - React Router v6
 - CSS Modules (each component has its own `.module.css`)
 - Global variables in `src/styles/globals.css`
-- Vite or Create React App (check package.json)
 
 ---
 
@@ -40,11 +39,11 @@ Web Development · Mobile Apps · AI & Machine Learning · Cloud & DevOps · Ent
 
 ## Design Direction — ENHANCED VERSION
 
-### Color Palette (Replace old colors with these)
+### Color Palette
 ```css
 --bg-base:      #080C14;   /* deepest background */
 --bg-surface:   #0E1420;   /* cards, sections */
---bg-elevated:  #141B2B;   /* hover states, modals */
+--bg-elevated:  #141B2B;   /* hover states */
 
 --brand:        #3B82F6;   /* primary blue */
 --brand-glow:   #60A5FA;   /* lighter blue for glows */
@@ -59,34 +58,49 @@ Web Development · Mobile Apps · AI & Machine Learning · Cloud & DevOps · Ent
 --border-brand: rgba(59,130,246,0.30);
 ```
 
-### Typography (Replace old fonts)
+### Typography — Inter Only
 ```
-Display/Headings: Syne (700, 800) — strong and geometric
-Body text: DM Sans (400, 500) — clean and readable
+Font: Inter (weights 300, 400, 500, 600, 700, 800)
+Source: Google Fonts
 
-Google Fonts import:
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+Google Fonts import (in public/index.html inside <head>):
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+CSS Variables:
+--font-display: 'Inter', sans-serif;
+--font-body:    'Inter', sans-serif;
+
+Weight usage guide:
+300 → large hero subtitles
+400 → body paragraphs
+500 → nav links, labels, small UI text
+600 → card titles, buttons, tags
+700 → section headings
+800 → hero headline, page titles
 ```
 
-### Animation System (Taste Skill Standards)
+### Animation System — Taste Skill Standards
 ```css
 /* Durations */
---dur-fast:   120ms;
---dur-normal: 220ms;
---dur-slow:   320ms;
+--dur-fast:    120ms;
+--dur-normal:  220ms;
+--dur-slow:    320ms;
 
-/* Easing — CRITICAL: never use linear or ease-in for UI */
---ease-out: cubic-bezier(0.25, 1, 0.5, 1);    /* ease-out-quart */
---ease-in:  cubic-bezier(0.5, 0, 0.75, 0);     /* ease-in-quart */
---ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+/* Easing — never use linear or ease-in for hover */
+--ease-out:    cubic-bezier(0.25, 1, 0.5, 1);     /* ease-out-quart */
+--ease-in:     cubic-bezier(0.5, 0, 0.75, 0);      /* ease-in-quart */
+--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);  /* spring bounce */
 
-/* RULE: Cards hover = translateY (NOT scale) */
-/* RULE: Buttons hover = translateY(-2px) + box-shadow */
-/* RULE: Modal/overlay enter = scale(0.96→1), NOT scale(0→1) */
-/* RULE: Exit animations always faster than enter */
+Animation Rules (always follow):
+- Cards hover = translateY(-6px) — NEVER scale()
+- Buttons hover = translateY(-2px) + box-shadow
+- Button :active = translateY(0) fast snap back
+- Modals appear = scale(0.96 to 1) — NEVER scale(0 to 1)
+- Exit animations always faster than enter
+- Never use transition: all — always specify exact properties
 ```
 
-### Shadow System (4-layer premium)
+### Shadow System — 4-Layer Premium
 ```css
 --shadow-card:
   0 1px 2px rgba(0,0,0,0.25),
@@ -99,24 +113,23 @@ Google Fonts import:
   0 24px 60px rgba(0,0,0,0.30),
   0 0 40px rgba(59,130,246,0.08);
 
+--shadow-btn:  0 8px 24px rgba(59,130,246,0.45);
+
 --shadow-glow:
   0 0 32px rgba(59,130,246,0.18),
   0 0 80px rgba(59,130,246,0.08);
-
---shadow-btn:
-  0 8px 24px rgba(59,130,246,0.45);
 ```
 
 ---
 
-## Coding Rules — Always Follow These
+## Coding Rules — Always Follow
 - Functional React components only
-- TypeScript (.tsx for components, .ts for utilities)
+- TypeScript (.tsx components, .ts utilities)
 - CSS Modules for all styling
-- Always give complete updated file — never partial
-- Tell me the exact file path of every file you give me
+- Always give the COMPLETE updated file — never partial snippets
+- Tell me the exact file path of every file
 - Mobile responsive (mobile-first)
-- Add `prefers-reduced-motion` media query to all animations
+- Add prefers-reduced-motion to all animations
 - When updating CSS, give the FULL updated module file
 
 ---
@@ -138,7 +151,7 @@ src/
   context/
     ThemeContext.tsx
   styles/
-    globals.css        ← ALL design tokens live here
+    globals.css        — ALL design tokens live here
   App.tsx
   index.tsx
 ```
@@ -148,19 +161,35 @@ src/
 ## Design Enhancement Progress
 Update this as you complete each step:
 
-- [ ] Step 1: globals.css — New design tokens (colors, fonts, shadows, animations)
-- [ ] Step 2: index.html — Google Fonts import
-- [ ] Step 3: Navbar — Frosted glass + scroll effect
-- [ ] Step 4: Hero — Cursor glow + staggered entrance animation
-- [ ] Step 5: ServiceCard — Physical hover (translateY + shadow)
-- [ ] Step 6: Buttons — Premium hover states everywhere
-- [ ] Step 7: ProjectCard — Hover with border glow
-- [ ] Step 8: Scroll reveal — Fade-up on all sections
-- [ ] Step 9: Contact section — CTA glow effect
-- [ ] Step 10: Final audit — Animation review with Taste Skill rules
+- [ ] Step 1:  globals.css — new design tokens (colors, Inter font, shadows, animations)
+- [ ] Step 2:  index.html — Inter Google Fonts import
+- [ ] Step 3:  Navbar — frosted glass + scroll effect
+- [ ] Step 4:  Hero — grid pattern + cursor glow + staggered entrance
+- [ ] Step 5:  ServiceCard — physical hover (translateY + shadow)
+- [ ] Step 6:  Buttons — premium hover states everywhere
+- [ ] Step 7:  ProjectCard — border glow hover
+- [ ] Step 8:  Scroll reveal — fade-up on all sections
+- [ ] Step 9:  Contact — input focus states + CTA glow
+- [ ] Step 10: About + Services — typography upgrade
+- [ ] Step 11: Footer — typography and border enhancements
+- [ ] Step 12: Animation audit — fix all Taste Skill violations
+- [ ] Step 13: Mobile responsive check after all enhancements
 
 ---
 
 ## AI Tool Being Used
 VS Code with GitHub Copilot Chat.
-Workflow: Open the file → Open Copilot Chat (Ctrl+Shift+I) → Paste prompt → Apply changes.
+
+Workflow:
+1. Open the file to edit in VS Code
+2. Press Ctrl + Shift + I to open Copilot Chat
+3. Type #file:filename.css to reference the file directly
+4. Paste the prompt
+5. Apply changes → Save (Ctrl + S) → Check browser
+6. git commit after every working step
+
+Useful Copilot commands:
+- @workspace  — gives Copilot full project context
+- #file:name  — references a specific file in your prompt
+- /explain    — explains selected code
+- /fix        — fixes selected broken code

@@ -99,7 +99,7 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <main className={styles.container}>
+    <main className={`${styles.container} ${styles.pageTopSpacer}`}>
       {/* Page Hero */}
       <section className={styles.hero}>
         <div className={`${styles.heroInner} reveal`}>
@@ -239,9 +239,9 @@ const Contact: React.FC = () => {
       <section className={styles.bottomStrip}>
         <span>Follow us:</span>
         <nav className={styles.socials}>
-          <a href="#">LinkedIn</a>
-          <a href="#">Twitter</a>
-          <a href="#">GitHub</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </section>
     </main>

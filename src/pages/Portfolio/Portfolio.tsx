@@ -112,7 +112,7 @@ const Portfolio: React.FC = () => {
   }, [active]);
 
   return (
-    <main className={styles.container}>
+    <main className={`${styles.container} ${styles.pageTopSpacer}`}>
       {/* Hero */}
       <section className={styles.hero}>
         <div className={`${styles.heroInner} reveal`}>

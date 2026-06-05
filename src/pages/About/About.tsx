@@ -49,7 +49,7 @@ const About: React.FC = () => {
   }, []);
 
   return (
-    <main className={styles.container}>
+    <main className={`${styles.container} ${styles.pageTopSpacer}`}>
       {/* Page Hero */}
       <section className={styles.hero}>
         <div className={`${styles.heroInner} reveal`}>

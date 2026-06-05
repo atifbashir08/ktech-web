@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 /* Global design tokens for KTech website */
 :root {
@@ -23,8 +23,40 @@
   --border-brand: rgba(59,130,246,0.30);
 
   /* Fonts */
-  --font-display: 'Syne', sans-serif;
-  --font-body:    'DM Sans', sans-serif;
+  --font-display: 'Inter', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Legacy variable aliases (backwards compatibility) */
+  --color-text:   var(--text-1);
+  --color-muted:  var(--text-2);
+  --color-accent: var(--brand);
+  --color-surface: var(--bg-surface);
+  --card-bg:      var(--bg-elevated);
+  --card-border:  var(--border-1);
+  --card-bg-hover: var(--bg-surface);
+  --card-border-hover: var(--border-brand);
+  --icon-accent-bg: rgba(59,130,246,0.06);
+  --icon-accent-color: var(--brand);
+  --gradient-accent: linear-gradient(90deg, var(--brand), var(--brand-glow));
+  --hero-bg: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0));
+  --color-bg-alt: var(--bg-surface);
+  --border-2: var(--border-2);
+  --footer-bg: var(--bg-surface);
+  --footer-border: var(--border-1);
+  --navbar-border: var(--border-1);
+  --mobile-menu-bg: var(--bg-elevated);
+  --icon-btn-bg: rgba(255,255,255,0.02);
+  --font-mono: var(--font-display);
+  /* Navbar & menu (dark theme defaults) */
+  --navbar-bg: rgba(8,12,20,0.80);
+  --navbar-border: rgba(255,255,255,0.06);
+  --shadow-menu: rgba(0,0,0,0.24);
+  --color-text: #F1F5F9;
+  --color-accent: #3B82F6;
+  /* overlay helpers for subtle highlights (theme-aware) */
+  --overlay-1: rgba(255,255,255,0.06);
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
   /* Spacing */
   --s1: 4px;
@@ -73,7 +105,7 @@
 }
 
 html {
-  font-family: var(--font-body);
+  font-family: 'Inter', sans-serif;
   font-size: 16px;
   scroll-behavior: smooth;
   background-color: var(--bg-base);
@@ -85,13 +117,72 @@ body {
   min-height: 100vh;
   background-color: var(--bg-base);
   color: var(--text-1);
-  font-family: var(--font-body);
+  font-family: 'Inter', sans-serif;
   line-height: 1.7;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 250ms ease, color 250ms ease;
 }
+
+/* Ensure main content sits below the fixed header */
+main {
+  padding-top: 5rem;
+}
+
+@media (max-width: 720px) {
+  main { padding-top: 4.25rem; }
+}
+
+/* Light theme overrides */
+html[data-theme='light'] {
+  --bg-base:      #F0F4F8;
+  --bg-surface:   #FFFFFF;
+  --bg-elevated:  #E8EDF5;
+  --bg-section-alt: #E4EAF4;
+
+  --text-1:       #0F172A; /* headings */
+  --text-2:       #334155; /* body text */
+  --text-3:       #64748B; /* muted labels */
+
+  --brand:        #2563EB;
+  --brand-glow:   #3B82F6;
+  --brand-cyan:   #0891B2;
+
+  --border-1:     rgba(0,0,0,0.08);
+  --border-2:     rgba(0,0,0,0.14);
+  --border-brand: rgba(37,99,235,0.30);
+
+  --icon-btn-bg: rgba(0,0,0,0.05);
+  --mobile-menu-bg: #FFFFFF;
+  --navbar-border: rgba(0,0,0,0.08);
+  --navbar-bg: rgba(240,244,248,0.88);
+  --color-text: var(--text-1);
+  --color-accent: #2563EB;
+  --shadow-menu: rgba(0,0,0,0.10);
+
+  --hero-bg: linear-gradient(180deg, rgba(37,99,235,0.02), transparent);
+  --color-bg-alt: var(--bg-section-alt);
+
+  --shadow-card:
+    0 1px 3px rgba(0,0,0,0.05),
+    0 4px 16px rgba(0,0,0,0.07),
+    0 12px 32px rgba(0,0,0,0.05);
+
+  --shadow-card-hover:
+    0 2px 8px rgba(0,0,0,0.08),
+    0 12px 32px rgba(0,0,0,0.10),
+    0 24px 60px rgba(0,0,0,0.07),
+    0 0 40px rgba(37,99,235,0.06);
+
+  --shadow-btn: 0 6px 20px rgba(37,99,235,0.30);
+
+  --shadow-glow:
+    0 0 32px rgba(37,99,235,0.10),
+    0 0 80px rgba(37,99,235,0.05);
+
+  --overlay-1: rgba(0,0,0,0.04);
+  --overlay-1: rgba(255,255,255,0.06);}
 
 img,
 picture,
@@ -157,7 +248,7 @@ h4,
 h5,
 h6 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: 'Inter', sans-serif;
   font-weight: 700;
   line-height: 1.15;
 }
@@ -166,7 +257,7 @@ code,
 kbd,
 pre,
 samp {
-  font-family: var(--font-display);
+  font-family: 'Inter', sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,9 +2,14 @@
 
 .container {
   padding: 2rem 1rem;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
   color: var(--color-text);
+}
+
+/* Page-specific spacer to align content below the fixed header (matches Home) */
+.pageTopSpacer {
+  padding-top: 4rem;
 }
 
 /* Hero */
