@@ -1,42 +1,117 @@
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Home.module.css';
 
+// ─── Data ────────────────────────────────────────────────────────────────────
+  
 const highlightCards = [
   {
     icon: '⚡',
     title: 'Fast Delivery',
-    description: 'We ship production-ready software on time, every time.',
+    description:
+      'Production-ready software shipped on time, every time — no exceptions.',
   },
   {
     icon: '✔️',
     title: 'Quality First',
-    description: 'Rigorous testing and clean code are non-negotiable.',
+    description:
+      "Rigorous testing and clean code are not optional extras — they're the baseline.",
   },
   {
     icon: '🚀',
     title: 'Innovation Driven',
-    description: 'We use the latest tech to give your business an edge.',
+    description:
+      'We use the latest tech to give your business a measurable competitive edge.',
   },
 ];
 
 const previewServices = [
-  'Web Development',
-  'AI & Machine Learning',
-  'UI/UX Design',
+  {
+    label: 'Web Development',
+    description: 'Full-stack web apps built to scale from day one.',
+  },
+  {
+    label: 'AI & Machine Learning',
+    description: 'Intelligent systems that learn, adapt, and deliver value.',
+  },
+  {
+    label: 'UI/UX Design',
+    description: 'Interfaces people actually enjoy using.',
+  },
 ];
 
 const stats = [
-  { value: '50+', label: 'Projects Delivered' },
-  { value: '5+', label: 'Years Experience' },
-  { value: '30+', label: 'Happy Clients' },
-  { value: '6', label: 'Service Areas' },
+  { value: 50, suffix: '+', label: 'Projects Delivered' },
+  { value: 5,  suffix: '+', label: 'Years Experience'   },
+  { value: 30, suffix: '+', label: 'Happy Clients'      },
+  { value: 6,  suffix: '',  label: 'Service Areas'      },
 ];
 
-// Home page hero and overview sections for KTech website
+// NOTE: animations are provided inline on motion elements per module CSS rules.
+
+// ─── Count-up hook ────────────────────────────────────────────────────────────
+
+function useCountUp(target: number, duration = 1.4) {
+  const [count, setCount] = React.useState(0);
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const started = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.min((now - start) / (duration * 1000), 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.round(eased * target));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target, duration]);
+
+  return { count, ref };
+}
+
+// ─── StatItem ────────────────────────────────────────────────────────────────
+
+function StatItem({ value, suffix, label }: { value: number; suffix: string; label: string }) {
+  const { count, ref } = useCountUp(value);
+  return (
+    <motion.div
+      className={styles.statItem}
+      whileHover={{ y: -3, transition: { duration: 0.18, ease: [0.25, 1, 0.5, 1] } }}
+    >
+      <span className={styles.statValue} ref={ref}>
+        {count}{suffix}
+      </span>
+      <span className={styles.statLabel}>{label}</span>
+    </motion.div>
+  );
+}
+
+// ─── Home ─────────────────────────────────────────────────────────────────────
+
 const Home: React.FC = () => {
   const heroRef = useRef<HTMLElement | null>(null);
-  const glowRef = useRef<HTMLDivElement | null>(null);
+
+  // Cursor glow — spring-smoothed
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const glowX = useSpring(rawX, { stiffness: 120, damping: 24 });
+  const glowY = useSpring(rawY, { stiffness: 120, damping: 24 });
 
   useEffect(() => {
     document.title = "KTech | Pakistan's Premier Software House";
@@ -44,143 +119,229 @@ const Home: React.FC = () => {
 
   useEffect(() => {
     const hero = heroRef.current;
-    const glow = glowRef.current;
-
-    if (!hero || !glow) return;
-
+    if (!hero) return;
     const handleMouseMove = (e: MouseEvent) => {
       const rect = hero.getBoundingClientRect();
-      const left = e.clientX - rect.left;
-      const top = e.clientY - rect.top;
-      glow.style.left = `${left}px`;
-      glow.style.top = `${top}px`;
+      rawX.set(e.clientX - rect.left);
+      rawY.set(e.clientY - rect.top);
     };
-
     hero.addEventListener('mousemove', handleMouseMove);
+    return () => hero.removeEventListener('mousemove', handleMouseMove);
+  }, [rawX, rawY]);
 
-    return () => {
-      hero.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
-
+  // Gradient background orbs — subtle motion
+  const orbX = useSpring(0, { stiffness: 15, damping: 30 });
+  const orbY = useSpring(0, { stiffness: 15, damping: 30 });
   useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>('[class*="reveal"]');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealItems.forEach((item) => observer.observe(item));
-
-    return () => observer.disconnect();
-  }, []);
+    const handleMove = (e: MouseEvent) => {
+      const nx = (e.clientX / window.innerWidth  - 0.5) * 30;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 20;
+      orbX.set(nx);
+      orbY.set(ny);
+    };
+    window.addEventListener('mousemove', handleMove);
+    return () => window.removeEventListener('mousemove', handleMove);
+  }, [orbX, orbY]);
 
   return (
     <main>
+      {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className={styles.heroSection} ref={heroRef}>
-        <div className={styles.heroGlow} ref={glowRef} />
+
+        {/* Animated gradient orbs */}
+        <motion.div className={styles.orbA} style={{ x: orbX, y: orbY }} />
+        <motion.div
+          className={styles.orbB}
+          style={{
+            x: useTransform(orbX, v => -v * 0.6),
+            y: useTransform(orbY, v => -v * 0.6),
+          }}
+        />
+
+        {/* Grid overlay */}
+        <div className={styles.heroGrid} aria-hidden />
+
+        {/* Cursor glow (motion) */}
+        <motion.div
+          className={styles.heroGlow}
+          style={{ left: glowX, top: glowY }}
+          aria-hidden
+        />
+
         <div className={styles.heroContent}>
-          <span className={`${styles.badge} ${styles.fadeUp} ${styles.delay1}`}>
+          {/* Badge */}
+          <motion.span
+            className={styles.badge}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0 * 0.12, ease: [0.25, 1, 0.5, 1] }}
+          >
             Pakistan's Premier Software House
-          </span>
+          </motion.span>
 
-          <h1 className={`${styles.title} ${styles.fadeUp} ${styles.delay2}`}>
-            We Build Software That <span className={styles.titleAccent}>Scales</span>
-          </h1>
+          {/* Headline */}
+          <motion.h1
+            className={styles.title}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1 * 0.12, ease: [0.25, 1, 0.5, 1] }}
+          >
+            We Build Software<br />
+            That{' '}
+            <span className={styles.titleAccent}>Scales</span>
+          </motion.h1>
 
-          <p className={`${styles.subtitle} ${styles.fadeUp} ${styles.delay3}`}>
-            KTech is a full-service software house delivering web, mobile, AI, and cloud
-            solutions for ambitious businesses.
-          </p>
+          {/* Subtitle */}
+          <motion.p
+            className={styles.subtitle}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 2 * 0.12, ease: [0.25, 1, 0.5, 1] }}
+          >
+            KTech is a full-service software house delivering web, mobile, AI,
+            and cloud solutions for ambitious businesses.
+          </motion.p>
 
-          <div className={`${styles.buttonGroup} ${styles.fadeUp} ${styles.delay4}`}>
-            <Link className={styles.primaryButton} to="/portfolio">
-              View Our Work
-            </Link>
-            <Link className={styles.secondaryButton} to="/contact">
-              Get In Touch
-            </Link>
-          </div>
+          {/* CTAs */}
+          <motion.div
+            className={styles.buttonGroup}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 3 * 0.12, ease: [0.25, 1, 0.5, 1] }}
+          >
+            <motion.div
+              whileHover={{ y: -2 }}
+              whileTap={{ y: 0 }}
+              transition={{ duration: 0.15 }}
+              style={{ display: 'inline-block', borderRadius: '999px' }}
+            >
+              <Link className={styles.primaryButton} to="/portfolio">
+                View Our Work
+              </Link>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ y: -2 }}
+              whileTap={{ y: 0 }}
+              transition={{ duration: 0.15 }}
+              style={{ display: 'inline-block', borderRadius: '999px' }}
+            >
+              <Link className={styles.secondaryButton} to="/contact">
+                Get In Touch
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
+
+        {/* Bottom fade */}
+        <div className={styles.heroFade} aria-hidden />
       </section>
 
+      {/* ── What We Do ───────────────────────────────────────────────── */}
       <section className={styles.whatWeDo}>
-        <div className={`${styles.sectionHeader} reveal`}>
+        <div className={styles.sectionHeader}>
           <p className={styles.sectionLabel}>What We Do</p>
-          <h2 className={styles.sectionTitle}>Helping teams move faster and stay ahead.</h2>
+          <h2 className={styles.sectionTitle}>
+            Helping teams move faster and stay ahead.
+          </h2>
         </div>
 
-        <div className={`${styles.cardsGrid} reveal`}>
-          {highlightCards.map((card, index) => (
-            <article
+        <div className={styles.cardsGrid}>
+          {highlightCards.map((card, i) => (
+            <motion.article
               key={card.title}
-              className={`${styles.highlightCard} reveal ${
-                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : ''
-              }`}
+              className={styles.highlightCard}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.25, 1, 0.5, 1] }}
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
             >
               <div className={styles.cardIcon}>{card.icon}</div>
               <h3>{card.title}</h3>
               <p>{card.description}</p>
-            </article>
+            </motion.article>
           ))}
         </div>
       </section>
 
+      {/* ── Services Preview ──────────────────────────────────────────── */}
       <section className={styles.servicesPreview}>
-        <div className={`${styles.sectionHeader} reveal`}>
+        <div className={styles.sectionHeader}>
           <p className={styles.sectionLabel}>Our Services</p>
-          <h2 className={styles.sectionTitle}>Everything You Need, Under One Roof</h2>
+          <h2 className={styles.sectionTitle}>
+            Everything You Need, Under One Roof
+          </h2>
         </div>
 
-        <div className={`${styles.serviceCards} reveal`}>
-          {previewServices.map((service, index) => (
-            <article
-              key={service}
-              className={`${styles.serviceCard} reveal ${
-                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : ''
-              }`}
+        <div className={styles.serviceCards}>
+          {previewServices.map((service, i) => (
+            <motion.article
+              key={service.label}
+              className={styles.serviceCard}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.25, 1, 0.5, 1] }}
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
             >
               <span className={styles.serviceIcon}>✓</span>
-              <h3>{service}</h3>
-              <p>Expert support for end-to-end delivery and product growth.</p>
-            </article>
+              <h3>{service.label}</h3>
+              <p>{service.description}</p>
+            </motion.article>
           ))}
         </div>
 
-        <Link className={styles.seeAllBtn} to="/services">
-          See All Services
-        </Link>
+        <div className={styles.seeAllWrap}>
+          <motion.div
+            whileHover={{ y: -1 }}
+            whileTap={{ y: 0 }}
+            transition={{ duration: 0.15 }}
+            style={{ display: 'inline-block' }}
+          >
+            <Link className={styles.seeAllBtn} to="/services">
+              See All Services
+            </Link>
+          </motion.div>
+        </div>
       </section>
 
+      {/* ── Stats ────────────────────────────────────────────────────── */}
       <section className={styles.statsBar}>
         {stats.map((item) => (
-          <div key={item.label} className={styles.statItem}>
-            <span className={styles.statValue}>{item.value}</span>
-            <span className={styles.statLabel}>{item.label}</span>
-          </div>
+          <StatItem key={item.label} {...item} />
         ))}
       </section>
 
-      <section className={`${styles.ctaBanner} reveal`}>
+      {/* ── CTA Banner ───────────────────────────────────────────────── */}
+      <motion.section
+        className={styles.ctaBanner}
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
+      >
         <div className={styles.ctaBannerInner}>
           <div className={styles.ctaContent}>
             <div>
               <p className={styles.ctaLabel}>Ready to Build Something Great?</p>
-              <p className={styles.ctaText}>Let's talk about your project. No commitment needed.</p>
+              <p className={styles.ctaText}>
+                Let's talk about your project. No commitment needed.
+              </p>
             </div>
-            <Link className={styles.ctaButton} to="/contact">
-              Start a Conversation
-            </Link>
+            <motion.div
+              whileHover={{ y: -2 }}
+              whileTap={{ y: 0 }}
+              transition={{ duration: 0.18 }}
+              style={{ display: 'inline-block' }}
+            >
+              <Link className={styles.ctaButton} to="/contact">
+                Start a Conversation
+              </Link>
+            </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </main>
   );
 };

@@ -289,3 +289,12 @@ button:active {
   transform: translateY(0);
   transition-duration: var(--dur-fast);
 }
+
+[data-theme="dark"],
+:root {
+  --grid-line: rgba(59, 130, 246, 0.05);
+}
+
+[data-theme="light"] {
+  --grid-line: rgba(0, 0, 0, 0.04);
+}
