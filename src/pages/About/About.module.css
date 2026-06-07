@@ -12,16 +12,8 @@
   padding-top: 4rem;
 }
 
-.container section:nth-of-type(odd) {
-  background: var(--bg-base);
-}
-
-.container section:nth-of-type(even) {
-  background: var(--bg-surface);
-}
-
 .container section {
-  padding: 2rem 0;
+  margin-bottom: 4rem;
 }
 
 h1,
@@ -48,16 +40,16 @@ p,
 .storyText p,
 .valueText,
 .memberBio,
-.ctaText,
-.quote {
+.ctaText {
   font-family: 'Inter', sans-serif;
   color: var(--text-2);
   line-height: 1.7;
+  text-align: left;
 }
 
 /* Hero */
 .hero {
-  padding: 3.5rem 0 2rem;
+  padding: 3.5rem 0 0;
 }
 
 .heroInner {
@@ -73,6 +65,7 @@ p,
   color: var(--text-2);
   font-size: var(--font-size-md);
   margin: 0;
+  text-align: left;
 }
 
 /* Story */
@@ -81,7 +74,6 @@ p,
   grid-template-columns: 1fr;
   gap: 1.25rem;
   align-items: start;
-  margin-top: 1.75rem;
 }
 
 .storyText p {
@@ -89,26 +81,25 @@ p,
 }
 
 .visualBox {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-1);
-  padding: 1.5rem;
-  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 140px;
 }
 
 .quote {
+  background: var(--bg-surface);
+  border-left: 3px solid var(--brand);
+  border-radius: 0 8px 8px 0;
+  padding: 1.5rem 2rem;
   font-style: italic;
-  text-align: center;
+  color: var(--text-2);
+  margin: 2rem 0;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+  text-align: left;
 }
 
 /* Values */
-.values {
-  margin-top: 2rem;
-}
-
 .sectionTitle {
   font-size: 1.125rem;
   margin-bottom: 0.75rem;
@@ -127,7 +118,7 @@ p,
   border-radius: 10px;
   display: flex;
   gap: 0.75rem;
-  align-items: center;
+  align-items: flex-start;
   transition: transform var(--dur-normal) var(--ease-out),
               border-color var(--dur-normal) var(--ease-out),
               box-shadow var(--dur-normal) var(--ease-out),
@@ -143,6 +134,7 @@ p,
 
 .valueIcon {
   font-size: 1.5rem;
+  flex-shrink: 0;
 }
 
 .valueTitle {
@@ -156,10 +148,6 @@ p,
 }
 
 /* Team */
-.team {
-  margin-top: 2rem;
-}
-
 .teamGrid {
   display: grid;
   grid-template-columns: 1fr;
@@ -198,6 +186,7 @@ p,
   justify-content: center;
   font-weight: 700;
   font-family: var(--font-mono);
+  flex-shrink: 0;
 }
 
 .memberInfo {
@@ -219,6 +208,13 @@ p,
 .memberBio {
   margin-top: 0.35rem;
   font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valueCard,
+  .teamCard {
+    transition: none;
+  }
 }
 
 /* Responsive layouts */
