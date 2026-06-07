@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import styles from './ProjectCard.module.css';
 
 interface ProjectCardProps {
@@ -6,7 +7,7 @@ interface ProjectCardProps {
   client: string;
   category: string;
   description: string;
-  color?: string; // accent color for the card
+  color?: string; // no longer used for inline styling, kept for API compatibility if needed
   className?: string;
 }
 
@@ -16,14 +17,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   client,
   category,
   description,
-  color = '#0ea5e9',
+  color,
   className,
 }) => {
   return (
-    <article className={`${styles.card} ${className ?? ''}`.trim()} style={{ borderTopColor: color }}>
+    <motion.article 
+      className={`${styles.card} ${className ?? ''}`.trim()}
+      whileHover={{ y: -6, transition: { duration: 0.2, ease: [0.25, 1, 0.5, 1] } }}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, ease: [0.25, 1, 0.5, 1] }}
+    >
       <div className={styles.header}>
         <h3 className={styles.title}>{title}</h3>
-        <span className={styles.badge}>{category}</span>
+        <span className={styles.categoryBadge}>{category}</span>
       </div>
 
       <div className={styles.meta}>
@@ -37,7 +45,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           View Case Study
         </a>
       </div>
-    </article>
+    </motion.article>
   );
 };
 

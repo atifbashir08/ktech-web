@@ -1,25 +1,38 @@
 /* ProjectCard.module.css — styles for project cards */
 
 .card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-1);
-  border-top: 6px solid var(--color-accent);
-  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  will-change: transform;
+  transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 200ms var(--ease-out);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--dur-normal) var(--ease-out),
-              border-color var(--dur-normal) var(--ease-out),
-              box-shadow var(--dur-normal) var(--ease-out);
+  position: relative;
   color: var(--color-text);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient-accent);
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
 .card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-brand);
+  border-color: var(--card-border-hover);
+  background: var(--card-bg-hover);
   box-shadow: var(--shadow-card-hover);
+}
+
+.card:hover::before {
+  opacity: 1;
 }
 
 .thumbnail {
@@ -55,14 +68,15 @@
   letter-spacing: -0.3px;
 }
 
-.badge {
-  background: rgba(59,130,246,0.08);
-  border: 1px solid rgba(59,130,246,0.15);
-  border-radius: 100px;
-  padding: 4px 10px;
+.categoryBadge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
   font-size: 11px;
-  font-weight: 600;
-  color: var(--brand-glow);
+  font-weight: 500;
+  background: var(--icon-accent-bg);
+  color: var(--icon-accent-color);
+  border: 1px solid var(--border-brand);
 }
 
 .meta {
@@ -124,10 +138,16 @@
   transform: translate(3px, -3px);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+
 /* Responsive tweaks */
 @media (max-width: 767px) {
   .card {
-    padding: 0.85rem;
+    padding: 1.25rem;
   }
 
   .title {
@@ -146,12 +166,12 @@
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .card {
-    padding: 0.95rem;
+    padding: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .card {
-    padding: 1rem;
+    padding: 1.5rem;
   }
 }
