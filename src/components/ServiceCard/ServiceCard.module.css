@@ -31,7 +31,7 @@
 }
 
 .card:hover .iconContainer {
-  transform: scale(1.08);
+  transform: translateY(-4px);
 }
 
 .title {

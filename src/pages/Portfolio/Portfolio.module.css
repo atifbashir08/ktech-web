@@ -60,13 +60,19 @@
   background: transparent;
   color: var(--text-2);
   cursor: pointer;
-  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
 }
 
 .filterButton:hover:not(.active) {
   background: var(--bg-elevated);
   border-color: var(--border-brand);
   color: var(--text-1);
+  transform: translateY(-2px);
+}
+
+.filterButton:active {
+  transform: translateY(0);
+  transition-duration: var(--dur-fast);
 }
 
 .active {
@@ -86,10 +92,21 @@
   gap: 1.5rem;
 }
 
+.cardWrapper {
+  display: flex;
+  height: 100%;
+}
+
 /* Responsive constraints */
 @media (max-width: 600px) {
   .filterGroup {
     flex-wrap: wrap;
     justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filterButton {
+    transition: none;
   }
 }

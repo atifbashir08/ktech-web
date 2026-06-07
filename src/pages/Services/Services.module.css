@@ -98,11 +98,11 @@ p,
 }
 
 .card:hover .iconContainer {
-  transform: scale(1.08);
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .iconContainer {
+  .card, .iconContainer, .ctaButton {
     transition: none;
   }
 }
@@ -147,6 +147,11 @@ p,
 .ctaButton:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-btn);
+}
+
+.ctaButton:active {
+  transform: translateY(0);
+  transition-duration: var(--dur-fast);
 }
 
 /* Responsive CTA */

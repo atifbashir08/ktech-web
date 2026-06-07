@@ -95,8 +95,13 @@ html[data-theme='light'] .navScrolled {
 
 .navCta:hover {
   background: #2563EB;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(59, 130, 246, 0.27);
+}
+
+.navCta:active {
+  transform: translateY(0);
+  transition-duration: var(--dur-fast);
 }
 
 .actions {
@@ -222,5 +227,18 @@ html[data-theme='light'] .navScrolled {
 @media (max-width: 480px) {
   .nav {
     padding: 0.6rem 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .logo,
+  .navLink,
+  .navCta,
+  .themeToggle,
+  .mobileMenuButton,
+  .mobileMenu,
+  .mobileNavLink {
+    transition: none;
   }
 }

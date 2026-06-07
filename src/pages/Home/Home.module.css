@@ -13,7 +13,7 @@
   padding: 2rem 1.5rem;
   position: relative;
   overflow: hidden;
-  background: var(--hero-bg);
+  background: transparent;
 }
 
 /* Animated gradient orbs */
@@ -76,7 +76,7 @@
   left: 0;
   right: 0;
   height: 180px;
-  background: linear-gradient(to bottom, transparent, var(--hero-bg));
+  background: transparent;
   pointer-events: none;
   z-index: 2;
 }
@@ -511,4 +511,13 @@
 @media (prefers-reduced-motion: reduce) {
   .heroGlow { display: none; }
   .fadeUp { animation: none; opacity: 1; transform: none; }
+  .primaryButton,
+  .secondaryButton,
+  .highlightCard,
+  .serviceCard,
+  .seeAllBtn,
+  .statItem,
+  .ctaButton {
+    transition: none;
+  }
 }

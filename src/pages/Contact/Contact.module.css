@@ -152,7 +152,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .submit {
+  .submit,
+  .input,
+  .select,
+  .textarea,
+  .infoCard {
     transition: none;
   }
 }

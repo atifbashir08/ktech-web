@@ -56,7 +56,7 @@ const stats = [
 
 // ─── Count-up hook ────────────────────────────────────────────────────────────
 
-function useCountUp(target: number, duration = 1.4) {
+function useCountUp(target: number, duration = 0.6) {
   const [count, setCount] = React.useState(0);
   const ref = useRef<HTMLSpanElement | null>(null);
   const started = useRef(false);
@@ -96,7 +96,7 @@ function StatItem({ value, suffix, label }: { value: number; suffix: string; lab
   return (
     <motion.div
       className={styles.statItem}
-      whileHover={{ y: -3, transition: { duration: 0.18, ease: [0.25, 1, 0.5, 1] } }}
+      whileHover={{ y: -6, transition: { duration: 0.2, ease: [0.25, 1, 0.5, 1] } }}
     >
       <span className={styles.statValue} ref={ref}>
         {count}{suffix}
@@ -216,7 +216,7 @@ const Home: React.FC = () => {
             <motion.div
               whileHover={{ y: -2 }}
               whileTap={{ y: 0 }}
-              transition={{ duration: 0.15 }}
+              transition={{ duration: 0.12 }}
               style={{ display: 'inline-block', borderRadius: '999px' }}
             >
               <Link className={styles.primaryButton} to="/portfolio">
@@ -227,7 +227,7 @@ const Home: React.FC = () => {
             <motion.div
               whileHover={{ y: -2 }}
               whileTap={{ y: 0 }}
-              transition={{ duration: 0.15 }}
+              transition={{ duration: 0.12 }}
               style={{ display: 'inline-block', borderRadius: '999px' }}
             >
               <Link className={styles.secondaryButton} to="/contact">
@@ -258,7 +258,7 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.25, 1, 0.5, 1] }}
+              transition={{ duration: 0.5, delay: i * 0.07, ease: [0.25, 1, 0.5, 1] }}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
             >
               <div className={styles.cardIcon}>{card.icon}</div>
@@ -286,7 +286,7 @@ const Home: React.FC = () => {
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.25, 1, 0.5, 1] }}
+              transition={{ duration: 0.5, delay: i * 0.07, ease: [0.25, 1, 0.5, 1] }}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
             >
               <span className={styles.serviceIcon}>{service.icon}</span>
@@ -298,9 +298,9 @@ const Home: React.FC = () => {
 
         <div className={styles.seeAllWrap}>
           <motion.div
-            whileHover={{ y: -1 }}
+            whileHover={{ y: -2 }}
             whileTap={{ y: 0 }}
-            transition={{ duration: 0.15 }}
+            transition={{ duration: 0.12 }}
             style={{ display: 'inline-block' }}
           >
             <Link className={styles.seeAllBtn} to="/services">
@@ -336,7 +336,7 @@ const Home: React.FC = () => {
             <motion.div
               whileHover={{ y: -2 }}
               whileTap={{ y: 0 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.12 }}
               style={{ display: 'inline-block' }}
             >
               <Link className={styles.ctaButton} to="/contact">

@@ -1,0 +1,32 @@
+.aurora {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 600ms ease;
+}
+
+.aurora canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+[data-theme="light"] .aurora {
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .aurora {
+  opacity: 0.45;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    display: none;
+  }
+}
