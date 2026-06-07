@@ -1,7 +1,6 @@
 /* Portfolio.module.css — styles for Portfolio page, mobile-first */
 
 .container {
-  padding: 2rem 1rem;
   max-width: 1100px;
   margin: 0 auto;
   color: var(--color-text);
@@ -14,7 +13,7 @@
 
 /* Hero */
 .hero {
-  padding: 2.5rem 0 1rem;
+  padding: 3.5rem 1.5rem 1rem;
 }
 
 .heroInner {
@@ -22,89 +21,75 @@
 }
 
 .title {
-  font-family: var(--font-mono);
+  font-family: 'Inter', sans-serif;
   font-size: 1.75rem;
   margin: 0 0 0.5rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: var(--text-1);
 }
 
 .subtitle {
   color: var(--color-muted);
   font-size: var(--font-size-md);
   margin: 0;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
 }
 
 /* Filters */
 .filters {
+  padding: 0 1.5rem;
   margin-top: 1rem;
 }
 
 .filterGroup {
   display: flex;
-  gap: 0.5rem;
   flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .filterButton {
-  background: transparent;
-  border: 1px solid var(--border-2);
-  color: var(--text-2);
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem 1rem;
   border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border-2);
+  background: transparent;
+  color: var(--text-2);
   cursor: pointer;
-  font-weight: 600;
-  transition: transform 180ms var(--ease-out),
-              box-shadow 180ms var(--ease-out),
-              background-color 180ms var(--ease-out),
-              border-color 180ms var(--ease-out),
-              color 180ms var(--ease-out);
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 
-.filterButton:hover {
-  transform: translateY(-1px);
+.filterButton:hover:not(.active) {
+  background: var(--bg-elevated);
   border-color: var(--border-brand);
-  background: rgba(59,130,246,0.08);
   color: var(--text-1);
 }
 
 .active {
-  background: rgba(59,130,246,0.12);
-  border-color: var(--border-brand);
-  color: var(--color-accent);
-  box-shadow: inset 0 0 0 1px var(--border-brand);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
 }
 
 /* Grid */
 .gridSection {
-  margin-top: 1.25rem;
+  padding: 1.25rem 1.5rem 5rem;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 
-/* Responsive: 1 → 2 → 3 columns */
-@media (min-width: 680px) and (max-width: 1023px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Slight spacing/padding reductions on small screens */
-@media (max-width: 480px) {
-  .container {
-    padding: 1.25rem 0.75rem;
-  }
-
-  .filterButton {
-    padding: 0.4rem 0.55rem;
-    font-size: 0.95rem;
+/* Responsive constraints */
+@media (max-width: 600px) {
+  .filterGroup {
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 }

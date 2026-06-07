@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import ProjectCard from '../../components/ProjectCard/ProjectCard';
 import styles from './Portfolio.module.css';
 
@@ -85,25 +86,6 @@ const Portfolio: React.FC = () => {
     document.title = 'KTech | Our Work';
   }, []);
 
-  useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>('[class*="reveal"]');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealItems.forEach((item) => observer.observe(item));
-
-    return () => observer.disconnect();
-  }, []);
-
   const [active, setActive] = useState<Category>('All');
 
   const filtered = useMemo(() => {
@@ -114,15 +96,27 @@ const Portfolio: React.FC = () => {
   return (
     <main className={`${styles.container} ${styles.pageTopSpacer}`}>
       {/* Hero */}
-      <section className={styles.hero}>
-        <div className={`${styles.heroInner} reveal`}>
+      <motion.section 
+        className={styles.hero}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
+      >
+        <div className={styles.heroInner}>
           <h1 className={styles.title}>Our Work</h1>
           <p className={styles.subtitle}>A selection of projects we're proud of.</p>
         </div>
-      </section>
+      </motion.section>
 
       {/* Filters */}
-      <section className={styles.filters}>
+      <motion.section 
+        className={styles.filters}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
+      >
         <div className={styles.filterGroup} role="tablist" aria-label="Project categories">
           {CATEGORIES.map((cat) => (
             <button
@@ -135,25 +129,32 @@ const Portfolio: React.FC = () => {
             </button>
           ))}
         </div>
-      </section>
+      </motion.section>
 
       {/* Grid */}
       <section className={styles.gridSection}>
-        <div className={`${styles.grid} reveal`}>
-          {filtered.map((p, index) => (
-            <ProjectCard
-              key={p.title}
-              title={p.title}
-              client={p.client}
-              category={p.category}
-              description={p.description}
-              color={p.color}
-              className={`reveal ${
-                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : index === 3 ? 'revealDelay3' : ''
-              }`}
-            />
-          ))}
-        </div>
+        <motion.div className={styles.grid} layout>
+          <AnimatePresence mode="popLayout">
+            {filtered.map((p) => (
+              <motion.div
+                key={p.title}
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
+                layout
+              >
+                <ProjectCard
+                  title={p.title}
+                  client={p.client}
+                  category={p.category}
+                  description={p.description}
+                  color={p.color}
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </section>
     </main>
   );
