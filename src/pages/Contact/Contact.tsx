@@ -10,7 +10,7 @@ type ServiceOption =
   | 'UI/UX Design'
   | 'Not Sure Yet';
 
-type BudgetOption = 'Under $5K' | '$5K–$20K' | '$20K–$50K' | '$50K+';
+type BudgetOption = '' | 'Under $5K' | '$5K–$20K' | '$20K–$50K' | '$50K+';
 
 interface FormState {
   name: string;
@@ -26,7 +26,7 @@ const initialState: FormState = {
   email: '',
   company: '',
   service: 'Not Sure Yet',
-  budget: 'Under $5K',
+  budget: '',
   message: '',
 };
 
@@ -165,6 +165,7 @@ const Contact: React.FC = () => {
               <label className={styles.label}>
                 Project Budget
                 <select className={styles.select} value={form.budget} onChange={handleChange('budget')}>
+                  <option value="" disabled hidden>Select budget range</option>
                   <option>Under $5K</option>
                   <option>$5K–$20K</option>
                   <option>$20K–$50K</option>
