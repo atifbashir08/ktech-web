@@ -1,41 +1,45 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { IconBolt, IconShieldCheck, IconRocket, IconCode, IconBrain, IconPalette } from '@tabler/icons-react';
 import styles from './Home.module.css';
 
 // ─── Data ────────────────────────────────────────────────────────────────────
   
-const highlightCards = [
+const highlightCards: { icon: React.ReactNode; title: string; description: string }[] = [
   {
-    icon: '⚡',
+    icon: <IconBolt size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'Fast Delivery',
     description:
       'Production-ready software shipped on time, every time — no exceptions.',
   },
   {
-    icon: '✔️',
+    icon: <IconShieldCheck size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'Quality First',
     description:
       "Rigorous testing and clean code are not optional extras — they're the baseline.",
   },
   {
-    icon: '🚀',
+    icon: <IconRocket size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'Innovation Driven',
     description:
       'We use the latest tech to give your business a measurable competitive edge.',
   },
 ];
 
-const previewServices = [
+const previewServices: { icon: React.ReactNode; label: string; description: string }[] = [
   {
+    icon: <IconCode size={20} strokeWidth={1.5} aria-hidden="true" />,
     label: 'Web Development',
     description: 'Full-stack web apps built to scale from day one.',
   },
   {
+    icon: <IconBrain size={20} strokeWidth={1.5} aria-hidden="true" />,
     label: 'AI & Machine Learning',
     description: 'Intelligent systems that learn, adapt, and deliver value.',
   },
   {
+    icon: <IconPalette size={20} strokeWidth={1.5} aria-hidden="true" />,
     label: 'UI/UX Design',
     description: 'Interfaces people actually enjoy using.',
   },
@@ -285,7 +289,7 @@ const Home: React.FC = () => {
               transition={{ duration: 0.5, delay: i * 0.1, ease: [0.25, 1, 0.5, 1] }}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
             >
-              <span className={styles.serviceIcon}>✓</span>
+              <span className={styles.serviceIcon}>{service.icon}</span>
               <h3>{service.label}</h3>
               <p>{service.description}</p>
             </motion.article>
