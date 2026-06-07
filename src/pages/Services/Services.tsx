@@ -1,105 +1,128 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { IconCode, IconDeviceMobile, IconBrain, IconCloud, IconBuildingFactory2, IconPalette } from '@tabler/icons-react';
 import ServiceCard from '../../components/ServiceCard/ServiceCard';
 import styles from './Services.module.css';
 
 // Services data — exact 6 services required by the brief
 const SERVICES = [
   {
-    icon: '🌐',
+    icon: <IconCode size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'Web Development',
     description: 'Full-stack web applications built for performance and scale.',
     features: ['React & Next.js', 'REST & GraphQL APIs', 'Cloud Deployment', 'Performance Optimization'],
   },
   {
-    icon: '📱',
+    icon: <IconDeviceMobile size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'Mobile Apps',
     description: 'Native and cross-platform apps for iOS and Android.',
     features: ['React Native', 'iOS & Android', 'App Store Publishing', 'Push Notifications'],
   },
   {
-    icon: '🤖',
+    icon: <IconBrain size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'AI & Machine Learning',
     description: 'Custom AI solutions that automate and optimize your operations.',
     features: ['Custom ML Models', 'NLP & Chatbots', 'Data Pipelines', 'Model Deployment'],
   },
   {
-    icon: '☁️',
+    icon: <IconCloud size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'Cloud & DevOps',
     description: 'Scalable infrastructure and automated deployment pipelines.',
     features: ['AWS / Azure / GCP', 'CI/CD Pipelines', 'Docker & Kubernetes', '24/7 Monitoring'],
   },
   {
-    icon: '🏢',
+    icon: <IconBuildingFactory2 size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'Enterprise Software',
     description: 'Custom business systems built for your exact workflow.',
     features: ['ERP & CRM Systems', 'Workflow Automation', 'System Integration', 'Legacy Modernization'],
   },
   {
-    icon: '🎨',
+    icon: <IconPalette size={20} strokeWidth={1.5} aria-hidden="true" />,
     title: 'UI/UX Design',
     description: 'User-centered design that converts visitors into customers.',
     features: ['User Research', 'Wireframing & Prototyping', 'Design Systems', 'Usability Testing'],
   },
 ];
 
+const containerVariants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.07,
+    },
+  },
+};
+
+const itemVariants = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.1 },
+  transition: { duration: 0.45, ease: [0.25, 1, 0.5, 1] as const },
+};
+
 const Services: React.FC = () => {
   useEffect(() => {
     document.title = 'KTech | Our Services';
   }, []);
 
-  useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>('[class*="reveal"]');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealItems.forEach((item) => observer.observe(item));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <main className={`${styles.container} ${styles.pageTopSpacer}`}>
       {/* Page Hero */}
-      <section className={styles.hero}>
-        <div className={`${styles.heroInner} reveal`}>
+      <motion.section 
+        className={styles.hero}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
+      >
+        <div className={styles.heroInner}>
           <h1 className={styles.title}>What We Do</h1>
           <p className={styles.subtitle}>End-to-end software solutions tailored to your goals.</p>
         </div>
-      </section>
+      </motion.section>
 
       {/* Services Grid */}
       <section className={styles.gridSection}>
-        <div className={`${styles.grid} reveal`}>
-          {SERVICES.map((s, index) => (
-            <ServiceCard
+        <motion.div 
+          className={styles.grid}
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          {SERVICES.map((s) => (
+            <motion.div
               key={s.title}
-              icon={s.icon}
-              title={s.title}
-              description={s.description}
-              features={s.features}
-              className={`reveal ${
-                index === 1 ? 'revealDelay1' : index === 2 ? 'revealDelay2' : index === 3 ? 'revealDelay3' : ''
-              }`}
-            />
+              variants={itemVariants}
+              initial="initial"
+              whileInView="whileInView"
+              viewport={itemVariants.viewport}
+              transition={itemVariants.transition}
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
+            >
+              <ServiceCard
+                icon={s.icon}
+                title={s.title}
+                description={s.description}
+                features={s.features}
+              />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className={`${styles.ctaWrap} reveal`}>
+        <motion.div 
+          className={styles.ctaWrap}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
+        >
           <p className={styles.ctaText}>Have a project in mind? Let's discuss it.</p>
           <Link to="/contact" className={styles.ctaButton}>
             Start a Conversation
           </Link>
-        </div>
+        </motion.div>
       </section>
     </main>
   );
