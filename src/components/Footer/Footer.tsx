@@ -24,7 +24,9 @@ const Footer: React.FC = () => {
     <footer className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.brandColumn}>
-          <span className={styles.logo}>KTech</span>
+          <div className={styles.logo}>
+            KTech
+          </div>
           <p className={styles.tagline}>Building tomorrow's software, today.</p>
         </div>
 
