@@ -1,0 +1,43 @@
+name: CI - Build and Test
+
+# Kab yeh workflow chalegi
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    name: Build React App
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Repo ka code checkout karo (VM ke andar copy layo)
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Node.js setup karo
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # Step 3: Dependencies install karo
+      - name: Install dependencies
+        run: npm ci
+
+      # Step 4: Build karo (yeh fail hoga agar code mein error hai)
+      - name: Build project
+        run: npm run build
+
+      # Step 5: Confirm build folder bana
+      - name: Verify build output
+        run: |
+          if [ -d "build" ]; then
+            echo "✅ Build successful — build folder exists"
+          else
+            echo "❌ Build folder not found"
+            exit 1
+          fi
