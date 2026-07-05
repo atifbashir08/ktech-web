@@ -41,3 +41,8 @@ jobs:
             echo "❌ Build folder not found"
             exit 1
           fi
+      - name: Build Docker image
+        run: docker build -t ktech-web:ci-test .
+
+      - name: Verify Docker image created
+        run: docker images ktech-web:ci-test
