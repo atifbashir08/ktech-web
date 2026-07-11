@@ -206,7 +206,7 @@ const Contact: React.FC = () => {
             <div className={styles.infoIcon}>📧</div>
             <div>
               <div className={styles.infoLabel}>Email</div>
-              <div className={styles.infoValue}>hello@ktech.io</div>
+              <div className={styles.infoValue}>info@ktech.io</div>
             </div>
           </div>
 
